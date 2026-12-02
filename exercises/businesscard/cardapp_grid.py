@@ -63,7 +63,11 @@ class CardApp(QFrame):
         lyt.addWidget(PB_print, 5, 0, 1, 2)
 
         PB_print.clicked.connect(self.on_print_clicked)
-
+        self.LE_name.textEdited.connect(self.on_print_clicked)
+        self.LE_address.editingFinished.connect(self.on_print_clicked)
+        self.LE_city.editingFinished.connect(self.on_print_clicked)
+        self.LE_zip.editingFinished.connect(self.on_print_clicked)
+        self.LE_phone.editingFinished.connect(self.on_print_clicked)
 
     def set_defaults(self):
         pass
