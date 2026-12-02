@@ -20,7 +20,7 @@ def main():
     app = QApplication(sys.argv)
 
     w = QWidget()
-    w.resize(250, 200)
+    w.resize(500, 400)
     w.move(300, 300)
 
     w.setWindowTitle('Simple')
