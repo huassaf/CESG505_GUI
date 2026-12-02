@@ -1,5 +1,5 @@
 
-from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser
+from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox
 
 
 class CardApp(QFrame):
@@ -24,51 +24,67 @@ class CardApp(QFrame):
         lyt.addWidget(LB_name, 0, 0)
 
         self.LE_name = QLineEdit()
-        lyt.addWidget(self.LE_name, 0, 1)
+        lyt.addWidget(self.LE_name, 0, 1, 1, 3)
 
         # .. second row ..
         LB_address = QLabel("Address:")
         lyt.addWidget(LB_address, 1, 0)
 
         self.LE_address = QLineEdit()
-        lyt.addWidget(self.LE_address, 1, 1)
+        lyt.addWidget(self.LE_address, 1, 1, 1, 3)
 
         # .. third row ..
         LB_city = QLabel("City:")
         lyt.addWidget(LB_city, 2, 0)
 
         self.LE_city = QLineEdit()
-        lyt.addWidget(self.LE_city, 2, 1)
+        lyt.addWidget(self.LE_city, 2, 1, 1, 3)
 
         # .. fourth row ..
         LB_zip = QLabel("ZIP Code:")
         lyt.addWidget(LB_zip, 3, 0)
 
         self.LE_zip = QLineEdit()
-        lyt.addWidget(self.LE_zip, 3, 1)
+        lyt.addWidget(self.LE_zip, 3, 1, 1, 3)
 
         # .. fifth row ..
         LB_phone = QLabel("Phone Number:")
         lyt.addWidget(LB_phone, 4, 0)
 
         self.LE_phone = QLineEdit()
-        lyt.addWidget(self.LE_phone, 4, 1)
+        lyt.addWidget(self.LE_phone, 4, 1, 1, 3)
 
         # .. sixth row ..
         LB_email = QLabel("Email:")
         lyt.addWidget(LB_email, 5, 0)
 
         self.LE_email = QLineEdit()
-        lyt.addWidget(self.LE_email, 5, 1)
+        lyt.addWidget(self.LE_email, 5, 1, 1, 3)
+
+        # .. seventh row ..
+        LB_dob = QLabel("DOB (mm/dd/yyyy):")
+        lyt.addWidget(LB_dob, 6, 0)
+
+        self.LE_dobmm = QComboBox()
+        self.LE_dobmm.addItems([f"{months}" for months in range(1,13)])
+        lyt.addWidget(self.LE_dobmm, 6, 1)
+
+        self.LE_dobdd = QComboBox()
+        self.LE_dobdd.addItems([f"{days}" for days in range(1,32)])
+        lyt.addWidget(self.LE_dobdd, 6, 2)
+
+        self.LE_dobyyyy = QComboBox()
+        self.LE_dobyyyy.addItems([f"{years}" for years in range(1960, 2027)])
+        lyt.addWidget(self.LE_dobyyyy, 6, 3)
 
         # add a viewer
         self.viewer = QTextBrowser()
-        lyt.addWidget(self.viewer, 0, 2, 6, 1) # Row 0, Column 2, 6 tall, 1 wide
+        lyt.addWidget(self.viewer, 0, 4, 8, 1) # Row 0, Column 4, 8 tall, 1 wide
 
 
-        # .. Button at the end (sixth row) ..
+        # .. Button at the end (eighth row) ..
         PB_print = QPushButton("Print")
-        lyt.addWidget(PB_print, 6, 0, 1, 2)
+        lyt.addWidget(PB_print, 7, 0, 1, 4)
 
         PB_print.clicked.connect(self.on_print_clicked)
         self.LE_name.textEdited.connect(self.on_print_clicked)
