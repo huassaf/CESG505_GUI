@@ -1,6 +1,7 @@
 import sys
 from PyQt6.QtWidgets import QApplication
-from cardapp import CardApp
+# from cardapp import CardApp
+from cardapp_grid import CardApp
 
 def main():
 
