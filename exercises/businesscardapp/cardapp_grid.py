@@ -1,3 +1,5 @@
+import email
+
 from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser
 
 
@@ -53,6 +55,13 @@ class CardApp(QFrame):
         self.LE_phone = QLineEdit()
         lyt.addWidget(self.LE_phone, 4, 1)
 
+        # .. sixth row ..
+        LB_email = QLabel("Email:")
+        lyt.addWidget(LB_email, 5, 0)
+
+        self.LE_email = QLineEdit()
+        lyt.addWidget(self.LE_email, 5, 1)
+
         # add a viewer
         self.viewer = QTextBrowser()
         lyt.addWidget(self.viewer, 0, 2, 6, 1) # Row 0, Column 2, 6 tall, 1 wide
@@ -60,7 +69,7 @@ class CardApp(QFrame):
 
         # .. Button at the end (sixth row) ..
         PB_print = QPushButton("Print")
-        lyt.addWidget(PB_print, 5, 0, 1, 2)
+        lyt.addWidget(PB_print, 6, 0, 1, 2)
 
         PB_print.clicked.connect(self.on_print_clicked)
         self.LE_name.textEdited.connect(self.on_print_clicked)
@@ -68,6 +77,7 @@ class CardApp(QFrame):
         self.LE_city.editingFinished.connect(self.on_print_clicked)
         self.LE_zip.editingFinished.connect(self.on_print_clicked)
         self.LE_phone.editingFinished.connect(self.on_print_clicked)
+        self.LE_email.editingFinished.connect(self.on_print_clicked)
 
     def set_defaults(self):
         pass
@@ -79,12 +89,14 @@ class CardApp(QFrame):
         city = self.LE_city.text()
         zip_code = self.LE_zip.text()
         phone = self.LE_phone.text()
+        email = self.LE_email.text()
 
         card = f"""
 Name:    {name}
 Address: {address}
 City:    {city}, {zip_code}
 Phone:   {phone}
+Email:   {email}
 """
 
         self.viewer.setText(card)
