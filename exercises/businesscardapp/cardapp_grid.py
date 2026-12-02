@@ -93,6 +93,9 @@ class CardApp(QFrame):
         self.LE_zip.editingFinished.connect(self.on_print_clicked)
         self.LE_phone.editingFinished.connect(self.on_print_clicked)
         self.LE_email.editingFinished.connect(self.on_print_clicked)
+        self.LE_dobdd.currentTextChanged.connect(self.on_print_clicked)
+        self.LE_dobmm.currentTextChanged.connect(self.on_print_clicked)
+        self.LE_dobyyyy.currentTextChanged.connect(self.on_print_clicked)
 
     def set_defaults(self):
         pass
@@ -105,6 +108,9 @@ class CardApp(QFrame):
         zip_code = self.LE_zip.text()
         phone = self.LE_phone.text()
         email = self.LE_email.text()
+        month = self.LE_dobmm.currentText()
+        day = self.LE_dobdd.currentText()
+        year = self.LE_dobyyyy.currentText()
 
         card = f"""
 Name:    {name}
@@ -112,6 +118,7 @@ Address: {address}
 City:    {city}, {zip_code}
 Phone:   {phone}
 Email:   {email}
+DOB: {month}/{day}/{year}
 """
 
         self.viewer.setText(card)
