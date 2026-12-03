@@ -1,7 +1,10 @@
 from datetime import date
 
+from PyQt6.QtCore import QRegularExpression
+from PyQt6.QtGui import QRegularExpressionValidator
 from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox
 
+from phonevalidator import PhoneValidator
 
 class CardApp(QFrame):
     def __init__(self):
@@ -53,6 +56,10 @@ class CardApp(QFrame):
         lyt.addWidget(LB_phone, 4, 0)
 
         self.LE_phone = QLineEdit()
+
+        self.LE_phone.setValidator(PhoneValidator(self.LE_phone))
+        self.LE_phone.setPlaceholderText("206 555 1234")
+
         lyt.addWidget(self.LE_phone, 4, 1, 1, 3)
 
         # .. sixth row ..
@@ -68,14 +75,20 @@ class CardApp(QFrame):
 
         self.LE_dobmm = QComboBox()
         self.LE_dobmm.addItems([f"{months}" for months in range(1,13)])
+        self.LE_dobmm.setPlaceholderText("mm")
+        self.LE_dobmm.setCurrentIndex(-1)
         lyt.addWidget(self.LE_dobmm, 6, 1)
 
         self.LE_dobdd = QComboBox()
         self.LE_dobdd.addItems([f"{days}" for days in range(1,32)])
+        self.LE_dobdd.setPlaceholderText("dd")
+        self.LE_dobdd.setCurrentIndex(-1)
         lyt.addWidget(self.LE_dobdd, 6, 2)
 
         self.LE_dobyyyy = QComboBox()
         self.LE_dobyyyy.addItems([f"{years}" for years in range(1960, 2027)])
+        self.LE_dobyyyy.setPlaceholderText("yyyy")
+        self.LE_dobyyyy.setCurrentIndex(-1)
         lyt.addWidget(self.LE_dobyyyy, 6, 3)
 
         # add a viewer
@@ -92,21 +105,44 @@ class CardApp(QFrame):
         self.LE_address.editingFinished.connect(self.on_print_clicked)
         self.LE_city.editingFinished.connect(self.on_print_clicked)
         self.LE_zip.editingFinished.connect(self.on_print_clicked)
-        self.LE_phone.editingFinished.connect(self.on_print_clicked)
+
         self.LE_email.editingFinished.connect(self.on_print_clicked)
         self.LE_dobdd.currentTextChanged.connect(self.on_print_clicked)
         self.LE_dobmm.currentTextChanged.connect(self.on_print_clicked)
         self.LE_dobyyyy.currentTextChanged.connect(self.on_print_clicked)
 
+        self.LE_phone.editingFinished.connect(self.on_print_clicked)
+
+        phone = self.LE_phone.text()
+        # Change only what appears on the card.
+        if phone and not self.LE_phone.hasAcceptableInput():
+            phone = "Invalid phone number"
+
     def set_defaults(self):
         pass
 
     def calculate_age(self):
-        birth_date = date(int(self.year), int(self.month), int(self.day))
-        today = date.today()
+        # Allow the card to display before a complete DOB is selected.
+            if not all((self.year, self.month, self.day)):
+                return ""
 
-        has_had_birthday = (today.month, today.day) >= (birth_date.month, birth_date.day)
-        return today.year - birth_date.year - (not has_had_birthday)
+            # Catch impossible dates
+            try:
+                birth_date = date(int(self.year), int(self.month), int(self.day))
+            except ValueError:
+                return "Invalid date"
+
+            today = date.today()
+
+            if birth_date > today:
+                return "DOB cannot be in the future"
+
+            has_had_birthday = (
+                    (today.month, today.day) >= (birth_date.month, birth_date.day)
+            )
+
+            return today.year - birth_date.year - (not has_had_birthday)
+
 
     def on_print_clicked(self):
         # print("print button clicked")
