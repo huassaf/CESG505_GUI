@@ -1,3 +1,4 @@
+from datetime import date
 
 from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox
 
@@ -100,6 +101,13 @@ class CardApp(QFrame):
     def set_defaults(self):
         pass
 
+    def calculate_age(self):
+        birth_date = date(int(self.year), int(self.month), int(self.day))
+        today = date.today()
+
+        has_had_birthday = (today.month, today.day) >= (birth_date.month, birth_date.day)
+        return today.year - birth_date.year - (not has_had_birthday)
+
     def on_print_clicked(self):
         # print("print button clicked")
         name = self.LE_name.text()
@@ -108,9 +116,9 @@ class CardApp(QFrame):
         zip_code = self.LE_zip.text()
         phone = self.LE_phone.text()
         email = self.LE_email.text()
-        month = self.LE_dobmm.currentText()
-        day = self.LE_dobdd.currentText()
-        year = self.LE_dobyyyy.currentText()
+        self.month = self.LE_dobmm.currentText()
+        self.day = self.LE_dobdd.currentText()
+        self.year = self.LE_dobyyyy.currentText()
 
         card = f"""
 Name:    {name}
@@ -118,7 +126,8 @@ Address: {address}
 City:    {city}, {zip_code}
 Phone:   {phone}
 Email:   {email}
-DOB: {month}/{day}/{year}
+DOB: {self.month}/{self.day}/{self.year}
+Age:     {self.calculate_age()}
 """
 
         self.viewer.setText(card)
